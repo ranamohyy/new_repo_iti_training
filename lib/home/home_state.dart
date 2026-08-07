@@ -2,7 +2,7 @@
 
 import 'package:iti_projects/models/article_model.dart';
 
-///=============abtract class
+///=============abtract class================
 abstract class HomeState {}
 
 ///==========initail========================

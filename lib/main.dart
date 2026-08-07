@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:iti_projects/search/search_screen.dart';
 
 import 'home/view.dart';
+import 'home_nav/home_nav.dart';
 
 void main() {
   runApp(const MyApp());
@@ -32,7 +34,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const HomePage(),
+      home: const HomeNav(),
     );
   }
 }

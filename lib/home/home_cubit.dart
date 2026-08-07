@@ -20,7 +20,7 @@ class HomeCubit extends Cubit<HomeState> {
         'https://newsapi.org/v2/top-headlines',
         queryParameters: {
           'country': 'us',
-          'apiKey': '6a2bfa8471a048ddab606150547fe945',
+          'apiKey': 'cdbacf45a7474bdb9e0b2f557a96930e',
         },
       );
 
@@ -36,6 +36,41 @@ class HomeCubit extends Cubit<HomeState> {
       ///=======handle errors ===============
     } on DioException catch (e) {
       emit(HomeFailure(e.message ?? ' unknown error'));
+    } catch (e) {
+      emit(HomeFailure(e.toString()));
+    }
+  }
+
+  ///===========search method=========================
+
+  Future<void> getSearchData({required String query}) async {
+    try {
+      emit(HomeLoading());
+
+      ///get request=================================
+      final Response response = await dio.get(
+        'https://newsapi.org/v2/everything',
+        queryParameters: {
+          "q": query,
+          "apiKey": "cdbacf45a7474bdb9e0b2f557a96930e",
+        },
+      );
+
+      ///prepossing =================================
+      final articles = response.data['articles'] as List;
+
+      ///=======loop on data=================
+      final eachItemData = articles
+          .map((e) => ArticleModel.fromJson(e))
+          .toList();
+
+      ///===================================================
+
+      emit(HomeSuccess(eachItemData));
+
+      ///=======handle error =========================================
+    } on DioException catch (e) {
+      emit(HomeFailure(e.message ?? "unknown exception"));
     } catch (e) {
       emit(HomeFailure(e.toString()));
     }
